@@ -238,3 +238,5 @@ body > .wrap > main > h1:first-child { margin-top: 36px; }
 .list li a.withico .ico { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; background: var(--cream); }
 .list li a.withico small { display: block; margin-top: 3px; }
 @media (max-width: 420px) { .list li a.withico { grid-template-columns: 52px 1fr; } .list li a.withico .ico { width: 52px; height: 52px; } }
+.starthere { flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 20px; }
+.starthere b { margin-bottom: 2px; }
