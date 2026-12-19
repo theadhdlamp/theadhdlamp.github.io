@@ -240,3 +240,31 @@ body > .wrap > main > h1:first-child { margin-top: 36px; }
 @media (max-width: 420px) { .list li a.withico { grid-template-columns: 52px 1fr; } .list li a.withico .ico { width: 52px; height: 52px; } }
 .starthere { flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 20px; }
 .starthere b { margin-bottom: 2px; }
+/* Language switcher: three hanging lamps with pull cords (19 Dec 2026) */
+.top { position: relative; z-index: 20; }
+.lamps { order: 3; display: flex; gap: 10px; align-self: stretch; margin-left: 10px; }
+.top nav { order: 2; }
+.lamp { position: relative; display: block; width: 34px; min-height: 60px; text-decoration: none; }
+.lamp::before { content: ""; position: absolute; left: 16px; top: 0; width: 2px; height: 12px; background: #8f9bb3; }
+.lamp .shade { position: absolute; left: 0; top: 12px; width: 34px; height: 20px; clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%); background: #4a5878; color: #b9c2d6; font: 700 .68rem/22px system-ui, sans-serif; text-align: center; letter-spacing: .03em; transition: background .25s, color .25s; }
+.lamp::after { content: ""; position: absolute; left: -14px; top: 30px; width: 62px; height: 46px; background: radial-gradient(ellipse 50% 60% at 50% 0, rgba(255, 205, 110, .55), rgba(255, 205, 110, 0) 100%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.lamp.on .shade { background: var(--mustard); color: var(--navy); }
+.lamp.on::after { opacity: 1; }
+.lamp .cord { position: absolute; left: 27px; top: 32px; width: 1px; height: 18px; background: #c9b98a; transform-origin: top; transition: transform .2s; }
+.lamp .cord::after { content: ""; position: absolute; left: -3px; bottom: -6px; width: 7px; height: 7px; border-radius: 50%; background: #c9b98a; }
+.lamp:hover .cord, .lamp:focus-visible .cord { transform: scaleY(1.25); }
+.lamp:focus-visible { outline: 2px solid var(--mustard); outline-offset: 2px; }
+.lamp.pull .cord { animation: pullcord .45s ease-out; }
+@keyframes pullcord { 0% { transform: scaleY(1); } 35% { transform: scaleY(1.7); } 100% { transform: scaleY(1); } }
+@media (max-width: 720px) {
+  .lamps { order: 1; }
+  .top nav { order: 4; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .lamp .shade, .lamp::after, .lamp .cord { transition: none; } .lamp.pull .cord { animation: none; } }
+.lamp { width: 40px; }
+.lamp::before { left: 19px; height: 10px; }
+.lamp .shade { top: 10px; width: 40px; height: 24px; font-size: .76rem; line-height: 27px; }
+.lamp .cord { left: 32px; top: 34px; height: 20px; }
+.lamp::after { left: -14px; top: 33px; width: 68px; height: 56px; }
+.lamp.on .shade { box-shadow: 0 0 14px rgba(255, 205, 110, .6); }
+@media (max-width: 720px) { .top .wrap { gap: 8px 12px; } .lamps { gap: 4px; margin-left: 0; } .brand { white-space: nowrap; } }
