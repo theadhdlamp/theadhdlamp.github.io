@@ -220,3 +220,13 @@ body > .wrap > main > h1:first-child { margin-top: 36px; }
 .article { grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; }
 .article main p, .article main li { max-width: 44em; }
 @media (min-width: 1100px) { .cols { gap: 40px; } .doors { gap: 22px; } }
+/* Full-width hero picture: kitchen left, sofa right (19 Dec 2026) */
+@media (min-width: 721px) {
+  .hero.pic::after { width: 100%; left: 0; background: url(img/hero-wide.jpg) center 62% / cover no-repeat; -webkit-mask-image: none; mask-image: none; }
+  .hero.pic::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 38% 70% at 33% 50%, rgba(20,36,64,.80) 0%, rgba(20,36,64,.55) 55%, rgba(20,36,64,0) 100%); }
+  .hero.pic .wrap { z-index: 2; }
+}
+@media (min-width: 721px) {
+  .hero.pic { min-height: clamp(440px, 38vw, 720px); }
+  .hero.pic::after { background-position: center 40%; }
+}
