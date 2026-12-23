@@ -9,3 +9,14 @@ document.addEventListener("click", function (e) {
   setTimeout(function () { if (old) old.classList.remove("on"); a.classList.add("on"); }, 260);
   setTimeout(function () { location.href = a.href + (location.hash || ""); }, 750);
 });
+
+// Visit counter (GoatCounter, no cookies). Put the counter name between the quotes; while it is empty nothing is loaded.
+(function () {
+  var code = "theadhdlamp";
+  if (!code || location.hostname !== "theadhdlamp.com") return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count");
+  document.head.appendChild(s);
+})();
